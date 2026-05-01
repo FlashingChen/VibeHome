@@ -1,3 +1,5 @@
+[**中文**](./README_CN.md) | English
+
 <div align="center">
 
 # 🎬 VibeHome
@@ -59,14 +61,14 @@ Open `site.config.json` and fill in your info — that's the **only file you nee
 ```json
 {
   "site": {
-    "title": "Alex Chen - 个人主页",
-    "pageTitle": "Alex Chen 的个人主页"
+    "title": "Alex Chen - Homepage",
+    "pageTitle": "Alex Chen's Homepage"
   },
   "profile": {
     "name": "Alex Chen",
     "avatar": "https://github.com/alexchen.png",
     "fallbackAvatar": "https://picsum.photos/seed/alex/400/400",
-    "tags": ["全栈开发者", "设计爱好者", "Open Source"],
+    "tags": ["Full-Stack Explorer", "Design Lover", "Open Source"],
     ...
   }
 }
@@ -98,8 +100,8 @@ The magic happens in **`site.config.json`**. Here's a detailed breakdown:
 
 ```json
 "site": {
-  "title": "Your Name - 个人主页",
-  "pageTitle": "Your Name 的个人主页"
+  "title": "Your Name - Homepage",
+  "pageTitle": "Your Name's Homepage"
 }
 ```
 
@@ -115,10 +117,10 @@ The magic happens in **`site.config.json`**. Here's a detailed breakdown:
   "name": "Your Name",
   "avatar": "https://github.com/your-username.png",
   "fallbackAvatar": "https://picsum.photos/seed/default/400/400",
-  "tags": ["标签一", "标签二", "标签三"],
+  "tags": ["Tag One", "Tag Two", "Tag Three"],
   "viewpoint": {
-    "quote": "\"你的核心信念...\"",
-    "paragraphs": ["第一段...", "第二段..."]
+    "quote": "\"Your core belief goes here...\"",
+    "paragraphs": ["First paragraph about yourself...", "Second paragraph about your interests..."]
   }
 }
 ```
@@ -139,8 +141,8 @@ The magic happens in **`site.config.json`**. Here's a detailed breakdown:
 ```json
 "projects": [
   {
-    "title": "项目名称",
-    "desc": "项目简短描述",
+    "title": "Project Name",
+    "desc": "Short project description",
     "link": "https://example.com/project",
     "platform": "WEB APP",
     "img": "https://images.unsplash.com/photo-xxx?auto=format&fit=crop&w=800&q=80"
@@ -163,8 +165,8 @@ The magic happens in **`site.config.json`**. Here's a detailed breakdown:
 ```json
 "honors": [
   {
-    "title": "荣誉名称",
-    "subtitle": "荣誉类别",
+    "title": "Honor Title",
+    "subtitle": "Honor Category",
     "date": "2026/04",
     "icon": "star",
     "color": "text-purple-400"
@@ -184,7 +186,7 @@ The magic happens in **`site.config.json`**. Here's a detailed breakdown:
 
 ```json
 "milestones": [
-  { "date": "2026 / 04", "title": "里程碑一", "desc": "发生了什么..." }
+  { "date": "2026 / 04", "title": "Milestone One", "desc": "What happened..." }
 ]
 ```
 
