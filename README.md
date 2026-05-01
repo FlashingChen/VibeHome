@@ -329,7 +329,7 @@ Contributions are welcome! Feel free to:
 
 This project is licensed under the **MIT License** — feel free to use, modify, and distribute.
 
-> ⚠️ The only requirement: the **"Built with VibeHome"** footer link must remain intact. It's a small credit that means a lot! 💜
+> 🙏 A tiny request: please keep the **"Built with VibeHome"** footer link. It's a small credit that means a lot! 💜
 
 ---
 
