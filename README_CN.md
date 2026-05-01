@@ -1,5 +1,3 @@
-中文 | [**English**](./README.md)
-
 <div align="center">
 
 # 🎬 VibeHome
@@ -10,6 +8,8 @@
 [![React](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind-4-38bdf8.svg)](https://tailwindcss.com)
 [![Motion](https://img.shields.io/badge/Motion-Framer-purple.svg)](https://motion.dev)
+
+中文 | [**English**](./README.md)
 
 ---
 
