@@ -2,6 +2,13 @@ import Lenis from "lenis";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
 import { useEffect, useRef } from "react";
 import { Github, Play, Mail, MapPin, ArrowDown, Trophy, Medal, Star } from "lucide-react";
+import siteConfig from "../site.config.json";
+
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  star: Star,
+  trophy: Trophy,
+  medal: Medal,
+};
 
 export default function App() {
   useEffect(() => {
@@ -13,6 +20,11 @@ export default function App() {
     function raf(time: number) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
     return () => lenis.destroy();
+  }, []);
+
+  // Set page title from config
+  useEffect(() => {
+    document.title = siteConfig.site.pageTitle;
   }, []);
 
   return (
@@ -41,61 +53,60 @@ function CinematicIntro() {
 
   const smoothP = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
 
-  // Make mapping completely continuous (0 to 1 mapping with no flat spots)
-  // Avatar shrinks and goes up constantly
   const avatarY = useTransform(smoothP, [0, 1], ["0vh", "-80vh"]);
   const avatarScale = useTransform(smoothP, [0, 1], [1, 0.4]);
   const avatarOpacity = useTransform(smoothP, [0.8, 1], [1, 0]);
 
-  // Hero Text disappearing down immediately as you scroll
   const heroY = useTransform(smoothP, [0, 1], ["0vh", "30vh"]);
   const heroOpacity = useTransform(smoothP, [0, 0.35], [1, 0]);
   const heroScale = useTransform(smoothP, [0, 1], [1, 0.8]);
 
-  // Viewpoint Text appearing from bottom up smoothly
   const vpOpacity = useTransform(smoothP, [0.15, 0.5, 0.9, 1], [0, 1, 1, 0]);
   const vpY = useTransform(smoothP, [0.15, 0.5, 0.9, 1], ["20vh", "0vh", "0vh", "-20vh"]);
   const vpScale = useTransform(smoothP, [0.15, 0.5], [0.8, 1]);
+
+  const profile = siteConfig.profile;
 
   return (
     <section ref={ref} className="relative h-[250vh] z-10 w-full">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         
-        {/* The morphing center item - Top Center */}
+        {/* Avatar */}
         <motion.div 
           style={{ y: avatarY, scale: avatarScale, opacity: avatarOpacity, x: "-50%" }}
           className="absolute left-1/2 top-[15vh] z-30 pointer-events-auto origin-center"
         >
           <div className="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-[3px] border-cyan-400 shadow-[0_0_80px_rgba(0,240,255,0.4)] relative">
             <img 
-              src="https://github.com/FlashingChen2024.png" 
-              alt="老陈爱刷机"
+              src={profile.avatar} 
+              alt={profile.name}
               className="w-full h-full object-cover"
-              onError={(e) => { e.currentTarget.src = 'https://picsum.photos/seed/chen/400/400'; }}
+              onError={(e) => { e.currentTarget.src = profile.fallbackAvatar; }}
             />
-            {/* Glossy overlay */}
             <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/20 to-transparent"></div>
           </div>
         </motion.div>
 
-        {/* Hero Section Content - Placed below avatar safely */}
+        {/* Hero Section */}
         <motion.div 
            style={{ y: heroY, opacity: heroOpacity, scale: heroScale, x: "-50%" }}
            className="absolute left-1/2 top-[48vh] md:top-[50vh] z-20 flex flex-col items-center w-full px-4 pointer-events-none"
         >
            <h1 className="text-5xl md:text-[8rem] font-serif font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-50 to-cyan-400 drop-shadow-[0_0_30px_rgba(0,240,255,0.6)] leading-none text-center">
-             老陈爱刷机
+             {profile.name}
            </h1>
            <div className="mt-8 flex flex-row flex-wrap justify-center gap-2 md:gap-6 text-white uppercase tracking-widest font-bold text-sm md:text-xl drop-shadow-lg">
-              <span>10后全栈探索者</span>
-              <span className="text-cyan-400 font-black">/</span>
-              <span>内容创作者</span>
-              <span className="text-cyan-400 font-black hidden md:block">/</span>
-              <span className="hidden md:block">VibeCoder</span>
+              {profile.tags.map((tag, i) => (
+                <span key={i}>
+                  {i > 0 && <span className="text-cyan-400 font-black">/</span>}
+                  {" "}{tag}
+                  {" "}
+                </span>
+              ))}
            </div>
         </motion.div>
 
-        {/* Viewpoint Section Content - Enter from bottom */}
+        {/* Viewpoint Section */}
         <motion.div 
            style={{ y: vpY, opacity: vpOpacity, scale: vpScale, x: "-50%" }}
            className="absolute left-1/2 top-[35vh] md:top-[30vh] z-20 w-full max-w-5xl px-6 text-center pointer-events-none"
@@ -107,20 +118,18 @@ function CinematicIntro() {
           </div>
 
           <h2 className="text-3xl md:text-5xl lg:text-[4rem] font-serif leading-tight text-white drop-shadow-xl text-center">
-            “真正的壁垒不再是冰冷的语法，<br className="hidden md:block"/>
-            而是打破常规的 <span className="font-sans font-black italic text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 text-[1.2em]">Idea</span>”
+            <span dangerouslySetInnerHTML={{ __html: profile.viewpoint.quote }} />
           </h2>
           <div className="mt-12 md:mt-16 max-w-3xl mx-auto space-y-6">
-            <p className="md:text-xl text-gray-200 font-medium leading-relaxed drop-shadow-md">
-              作为 VibeCoder 与 AI 原住民，我致力于将灵感转化为现实。知识的广度与创新的深度，远比单纯的技术堆砌更具力量。
-            </p>
-            <p className="md:text-xl text-gray-400 font-light leading-relaxed drop-shadow-md">
-              在虚拟代码之外，我也热爱绿茵场上的奔跑与广阔的户外世界——在现实与数字的交汇中，步履不停。
-            </p>
+            {profile.viewpoint.paragraphs.map((p, i) => (
+              <p key={i} className={`md:text-xl font-medium leading-relaxed drop-shadow-md ${i === 0 ? 'text-gray-200' : 'text-gray-400 font-light'}`}>
+                {p}
+              </p>
+            ))}
           </div>
         </motion.div>
 
-        {/* Scroll Indicator - Bottom edge fixed in screen */}
+        {/* Scroll Indicator */}
         <motion.div style={{ opacity: heroOpacity, x: "-50%" }} className="absolute left-1/2 bottom-8 flex flex-col items-center z-20">
           <span className="text-xs font-mono uppercase tracking-[0.3em] text-white">Scroll</span>
           <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="mt-4">
@@ -133,44 +142,6 @@ function CinematicIntro() {
   );
 }
 
-const projects = [
-  {
-    title: "薯医NoteRx",
-    desc: "小红书黑客松巅峰赛获奖作品 / 打破常规的灵感具象化产物",
-    link: "https://github.com/FlashingChen2024",
-    platform: "AI AGENT",
-    img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80" // 深色AI神经元/抽象光晕
-  },
-  {
-    title: "老陈计算器",
-    desc: "全网首复原2026马年春晚魔术 / 完整原理解析与交互体验",
-    link: "https://app.chenyuxia.com/calc",
-    platform: "WEB APP",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" // 赛博朋克深色屏幕/代码科技感
-  },
-  {
-    title: "老陈的项目集",
-    desc: "创意集合 / 存放我个人的各类小应用与灵感",
-    link: "https://app.chenyuxia.com",
-    platform: "PORTFOLIO",
-    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" // 3D液态渐变/高级排列感
-  },
-  {
-    title: "老陈的博客",
-    desc: "记录与沉淀 / 发布视频配套资源、周记与技术随笔的空间",
-    link: "https://blog.chenyuxia.com",
-    platform: "BLOG",
-    img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" // 程序员深色键盘和屏幕
-  },
-  {
-    title: "LaochenDNS",
-    desc: "自定义且有趣的DNS解析服务 / 极客精神与折腾无止境",
-    link: "https://github.com/FlashingChen2024/LaochenDNS",
-    platform: "GITHUB",
-    img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" // 网络/机房深色主题线路
-  }
-];
-
 function ProjectsParallax() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -182,6 +153,8 @@ function ProjectsParallax() {
   const mdLeftY = useTransform(smoothProgress, [0, 1], ["5%", "-15%"]);
   const mdRightY = useTransform(smoothProgress, [0, 1], ["20%", "-25%"]);
   
+  const projects = siteConfig.projects;
+
   return (
     <section ref={containerRef} className="py-32 px-6 relative z-20">
       <div className="max-w-7xl mx-auto">
@@ -245,14 +218,9 @@ function ProjectBlock({ project, ...props }: { project: any; [key: string]: any 
   );
 }
 
-const honorsList = [
-  { title: "小红书黑客松特别单元奖", subtitle: "AI原住民", date: "2026/04", Icon: Star, color: "text-purple-400" },
-  { title: "HackMIT China 二等奖", subtitle: "健康医疗赛道", date: "2026/03", Icon: Trophy, color: "text-cyan-400" },
-  { title: "CSP-J 2025 一等奖", subtitle: "南宁市三好学生", date: "2025/11", Icon: Medal, color: "text-yellow-400" },
-  { title: "精英选手称号", subtitle: "《一站到底·少年季》", date: "2025/08", Icon: Trophy, color: "text-red-400" }
-];
-
 function HonorsSection() {
+  const honorsList = siteConfig.honors;
+
   return (
     <section className="py-24 px-6 relative z-10">
       <div className="max-w-7xl mx-auto">
@@ -264,7 +232,7 @@ function HonorsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {honorsList.map((honor, idx) => {
-            const IconComponent = honor.Icon;
+            const IconComponent = iconMap[honor.icon] || Star;
             return (
               <motion.div 
                 key={idx}
@@ -292,22 +260,13 @@ function HonorsSection() {
   );
 }
 
-const milestones = [
-  { date: "2026 / 04", title: "AI世代", desc: "小红书黑客松巅峰赛“AI原住民”特别奖" },
-  { date: "2026 / 03", title: "创客荣耀", desc: "HackMIT China 健康医疗赛道 二等奖" },
-  { date: "2025 / 11", title: "破茧成蝶", desc: "斩获 CSP-J 2025 一等奖 | 南宁市三好学生" },
-  { date: "2025 / 08", title: "精英少年", desc: "受邀《一站到底·少年季》节目录制" },
-  { date: "2024 / 10", title: "初露锋芒", desc: "参加 CSP-J 2024，距一等线5分" },
-  { date: "2024 / 09", title: "信奥探索", desc: "加入南宁三中信奥团队" },
-  { date: "2024 / 08", title: "小米共创", desc: "受邀参观小米科技园园区及工厂并与新媒体总监共创视频" },
-  { date: "2023 / 12", title: "自媒体起航", desc: "开始制作刷机相关视频，全网干货分享" }
-];
-
 function Milestones() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start center", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 50, damping: 20 });
   const scaleY = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+
+  const milestones = siteConfig.milestones;
 
   return (
     <section ref={containerRef} className="py-32 px-6 relative z-10">
@@ -354,17 +313,17 @@ function TimelineItem({ m, index, ...props }: { m: any; index: number; [key: str
 }
 
 function Footer() {
-  const tags = ["OIer", "Go", "C++", "VibeCoder", "AI Agent"];
+  const footer = siteConfig.footer;
   
   return (
     <footer className="pt-32 pb-12 px-6 relative z-10 bg-[#020202] overflow-hidden border-t border-white/5">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-16 relative z-10">
         <div className="flex-1">
           <h2 className="text-5xl md:text-[5rem] font-serif font-black leading-none mb-8 tracking-tighter text-white drop-shadow-lg">
-            Keep<br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Hacking.</span>
+            <span dangerouslySetInnerHTML={{ __html: footer.slogan }} />
           </h2>
           <div className="flex flex-wrap gap-2 mb-8 max-w-md">
-            {tags.map((tag, i) => (
+            {footer.tags.map((tag, i) => (
               <span key={i} className="px-4 py-2 bg-white/5 text-xs rounded-full text-white border border-white/10 font-mono tracking-wider">
                 {tag}
               </span>
@@ -375,34 +334,31 @@ function Footer() {
         <div className="flex gap-12 md:gap-24 font-mono text-xs md:text-sm">
           <div className="space-y-6">
             <h4 className="text-gray-500 uppercase tracking-widest mb-6 border-b border-gray-800 pb-2">Socials</h4>
-            <a href="https://www.douyin.com/user/MS4wLjABAAAAvIT6uq7oNwaBFWJ3wf4Ltw-YYAp-LLb9QjlS-IZx5PYKzXS167K6ffNK-w1mFFn6" target="_blank" rel="noreferrer" className="block text-gray-300 hover:text-cyan-400 transition-colors">DOUYIN / 14.6w+</a>
-            <a href="https://space.bilibili.com/498721024" target="_blank" rel="noreferrer" className="block text-gray-300 hover:text-cyan-400 transition-colors">BILIBILI / 2.0w+</a>
-            <a href="https://github.com/FlashingChen2024" target="_blank" rel="noreferrer" className="block text-gray-300 hover:text-cyan-400 transition-colors">GITHUB / @FlashingChen2024</a>
+            {footer.socials.map((s, i) => (
+              <a key={i} href={s.url} target="_blank" rel="noreferrer" className="block text-gray-300 hover:text-cyan-400 transition-colors">{s.label}</a>
+            ))}
           </div>
           
           <div className="space-y-6">
             <h4 className="text-gray-500 uppercase tracking-widest mb-6 border-b border-gray-800 pb-2">Contact</h4>
-            <a href="mailto:flc@lcasj.top" className="block text-gray-300 hover:text-cyan-400 transition-colors relative group">
-              FLC@LCASJ.TOP
-              <span className="absolute -left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">📩</span>
-            </a>
-            <a href="mailto:flashingchen@qq.com" className="block text-gray-300 hover:text-cyan-400 transition-colors">FLASHINGCHEN@QQ.COM</a>
+            {footer.contacts.map((c, i) => (
+              <a key={i} href={c.url} className="block text-gray-300 hover:text-cyan-400 transition-colors">{c.label}</a>
+            ))}
             <div className="text-gray-500 pt-6 mt-6 flex items-center gap-2">
                <MapPin className="w-4 h-4" />
-               广西 · 南宁
+               {footer.location}
             </div>
           </div>
         </div>
       </div>
       
       <div className="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 text-[10px] text-gray-600 font-mono uppercase tracking-widest flex flex-col md:flex-row justify-between items-center z-10 relative">
-        <p>© 2026 CHEN YUXIA (VibeCoded).</p>
+        <p>{footer.copyright}</p>
       </div>
       
       <h1 className="text-[15vw] leading-none font-black font-serif text-white opacity-[0.015] absolute bottom-0 left-0 pointer-events-none tracking-tighter translate-y-[20%] w-full text-center">
-        南宁三中 / AI
+        {footer.watermark}
       </h1>
     </footer>
   );
 }
-

@@ -1,6 +1,6 @@
 {
-  "name": "老陈爱刷机 - 个人首页",
-  "description": "陈宇夏 (老陈爱刷机) 的个人前端主页。包含荣誉、项目、时间轴等。",
+  "name": "Personal Homepage",
+  "description": "A cinematic personal homepage template. Configure your information in site.config.json.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
