@@ -352,8 +352,12 @@ function Footer() {
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 text-[10px] text-gray-600 font-mono uppercase tracking-widest flex flex-col md:flex-row justify-between items-center z-10 relative">
+      <div className="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 text-[10px] text-gray-600 font-mono uppercase tracking-widest flex flex-col md:flex-row justify-between items-center z-10 relative gap-4">
         <p>{footer.copyright}</p>
+        <a href="https://github.com/FlashingChen2024/VibeHome" target="_blank" rel="noreferrer" className="text-gray-500 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+          <Github className="w-3 h-3" />
+          VibeHome
+        </a>
       </div>
       
       <h1 className="text-[15vw] leading-none font-black font-serif text-white opacity-[0.015] absolute bottom-0 left-0 pointer-events-none tracking-tighter translate-y-[20%] w-full text-center">
