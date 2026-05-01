@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-accent: #00f0ff;
+  --color-accent-2: #7000ff;
+  
+  --font-serif: "Georgia", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", monospace;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Atmospheric background - layered gradients */
+.atmosphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 10% 70%, rgba(0, 240, 255, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(0, 255, 150, 0.15) 0%, transparent 50%);
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Fluid Blob Animation */
+.blob {
+  position: absolute;
+  filter: blur(60px);
+  z-index: -1;
+  opacity: 0.9;
+  animation: float 20s infinite ease-in-out alternate;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbar for a seamless cinematic look */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10vw, 15vh) scale(1.2); }
+  66% { transform: translate(-10vw, 5vh) scale(0.8); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
