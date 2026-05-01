@@ -352,12 +352,21 @@ function Footer() {
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto mt-24 pt-8 border-t border-white/5 text-[10px] text-gray-600 font-mono uppercase tracking-widest flex flex-col md:flex-row justify-between items-center z-10 relative gap-4">
-        <p>{footer.copyright}</p>
-        <a href="https://github.com/FlashingChen2024/VibeHome" target="_blank" rel="noreferrer" className="text-gray-500 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-          <Github className="w-3 h-3" />
-          VibeHome
+      <div className="max-w-7xl mx-auto mt-24 pt-8 z-10 relative">
+        <a href="https://github.com/FlashingChen2024/VibeHome" target="_blank" rel="noreferrer" className="group flex items-center justify-center gap-3 py-4 mb-4 border border-white/5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] hover:border-cyan-400/20 transition-all duration-500">
+          <Github className="w-4 h-4 text-gray-500 group-hover:text-cyan-400 transition-colors duration-500" />
+          <span className="text-xs font-mono tracking-widest text-gray-500 group-hover:text-gray-300 transition-colors duration-500">
+            BUILT WITH
+          </span>
+          <span className="text-sm font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600 group-hover:from-cyan-400 group-hover:to-purple-500 transition-all duration-500">
+            VibeHome
+          </span>
+          <span className="text-[10px] text-gray-600 group-hover:text-gray-400 transition-colors duration-500">→</span>
         </a>
+      </div>
+      
+      <div className="max-w-7xl mx-auto pt-4 border-t border-white/5 text-[10px] text-gray-600 font-mono uppercase tracking-widest flex justify-center items-center z-10 relative">
+        <p>{footer.copyright}</p>
       </div>
       
       <h1 className="text-[15vw] leading-none font-black font-serif text-white opacity-[0.015] absolute bottom-0 left-0 pointer-events-none tracking-tighter translate-y-[20%] w-full text-center">
