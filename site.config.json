@@ -1,110 +1,112 @@
 {
   "site": {
-    "title": "Your Name - 个人主页",
-    "pageTitle": "Your Name 的个人主页"
+    "title": "老陈爱刷机 - 个人主页",
+    "pageTitle": "老陈爱刷机的个人主页"
   },
   "profile": {
-    "name": "Your Name",
-    "avatar": "https://github.com/your-username.png",
+    "name": "老陈爱刷机",
+    "avatar": "https://avatars.githubusercontent.com/FlashingChen",
     "fallbackAvatar": "https://picsum.photos/seed/default/400/400",
-    "tags": ["标签一", "标签二", "标签三"],
+    "tags": ["10后全栈探索者", "内容创作者", "VIBECODER"],
     "viewpoint": {
-      "quote": "\"在这里写下你的核心信念，<br class=\"hidden md:block\"/>用 <span class=\"font-sans font-black italic text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 text-[1.2em]\">Keyword</span> 点亮\"",
+      "quote": "\u201c真正的壁垒不再是冰冷的语法，<br class=\"hidden md:block\"/>而是打破常规的 <span class=\"font-sans font-black italic text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 text-[1.2em]\">Idea</span>\u201d",
       "paragraphs": [
-        "在这里写你的第一段自我介绍，分享你的理念与追求。",
-        "第二段可以写你的兴趣爱好、个人态度等。"
+        "作为 VibeCoder 与 AI 原住民，我致力于将灵感转化为现实。知识的广度与创新的深度，远比单纯的技术堆砌更具力量。",
+        "在虚拟代码之外，我也热爱绿茵场上的奔跑与广阔的户外世界——在现实与数字的交汇中，步履不停。"
       ]
     }
   },
   "projects": [
     {
-      "title": "项目名称一",
-      "desc": "项目简短描述",
-      "link": "https://example.com/project1",
+      "title": "薯医NoteRx",
+      "desc": "小红书黑客松巅峰赛获奖作品 / 打破常规的灵感具象化产物",
+      "link": "https://noterx.muran.tech/",
       "platform": "WEB APP",
       "img": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80"
     },
     {
-      "title": "项目名称二",
-      "desc": "项目简短描述",
-      "link": "https://example.com/project2",
-      "platform": "GITHUB",
+      "title": "老陈计算器",
+      "desc": "全网首复原2026马年春晚魔术 / 完整原理解析与交互体验",
+      "link": "https://github.com/FlashingChen/LaochenCalc",
+      "platform": "WEB APP",
       "img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
     },
     {
-      "title": "项目名称三",
-      "desc": "项目简短描述",
-      "link": "https://example.com/project3",
+      "title": "老陈的项目集",
+      "desc": "创意集合 / 存放我个人的各类小应用与灵感",
+      "link": "https://www.chenyuxia.com",
       "platform": "PORTFOLIO",
       "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
     },
     {
-      "title": "项目名称四",
-      "desc": "项目简短描述",
-      "link": "https://example.com/project4",
+      "title": "老陈的博客",
+      "desc": "记录与沉淀 / 发布视频配套资源、周记与技术随笔的空间",
+      "link": "https://blog.chenyuxia.com",
       "platform": "BLOG",
       "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
     },
     {
-      "title": "项目名称五",
-      "desc": "项目简短描述",
-      "link": "https://example.com/project5",
-      "platform": "AI AGENT",
+      "title": "LaochenDNS",
+      "desc": "自定义且有趣的DNS解析服务 / 极客精神与折腾无止境",
+      "link": "https://app.chenyuxia.com/dns/",
+      "platform": "SERVICE",
       "img": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80"
     }
   ],
   "honors": [
     {
-      "title": "荣誉名称一",
-      "subtitle": "荣誉类别",
+      "title": "小红书黑客松特别单元奖",
+      "subtitle": "AI原住民",
       "date": "2026/04",
       "icon": "star",
       "color": "text-purple-400"
     },
     {
-      "title": "荣誉名称二",
-      "subtitle": "荣誉类别",
+      "title": "HackMIT China 二等奖",
+      "subtitle": "健康医疗赛道",
       "date": "2026/03",
       "icon": "trophy",
       "color": "text-cyan-400"
     },
     {
-      "title": "荣誉名称三",
-      "subtitle": "荣誉类别",
+      "title": "CSP-J 2025 一等奖",
+      "subtitle": "南宁市三好学生",
       "date": "2025/11",
       "icon": "medal",
       "color": "text-yellow-400"
     },
     {
-      "title": "荣誉名称四",
-      "subtitle": "荣誉类别",
+      "title": "精英选手称号",
+      "subtitle": "《一站到底·少年季》",
       "date": "2025/08",
       "icon": "trophy",
       "color": "text-red-400"
     }
   ],
   "milestones": [
-    { "date": "2026 / 04", "title": "里程碑一", "desc": "里程碑描述" },
-    { "date": "2026 / 03", "title": "里程碑二", "desc": "里程碑描述" },
-    { "date": "2025 / 11", "title": "里程碑三", "desc": "里程碑描述" },
-    { "date": "2025 / 08", "title": "里程碑四", "desc": "里程碑描述" },
-    { "date": "2024 / 10", "title": "里程碑五", "desc": "里程碑描述" },
-    { "date": "2024 / 09", "title": "里程碑六", "desc": "里程碑描述" }
+    { "date": "2026 / 04", "title": "AI世代", "desc": "小红书黑客松巅峰赛\"AI原住民\"特别奖" },
+    { "date": "2026 / 03", "title": "创客荣耀", "desc": "HackMIT China 健康医疗赛道 二等奖" },
+    { "date": "2025 / 11", "title": "破茧成蝶", "desc": "斩获 CSP-J 2025 一等奖 | 南宁市三好学生" },
+    { "date": "2025 / 08", "title": "精英少年", "desc": "受邀《一站到底·少年季》节目录制" },
+    { "date": "2024 / 10", "title": "初露锋芒", "desc": "参加 CSP-J 2024，距一等线5分" },
+    { "date": "2024 / 09", "title": "信奥探索", "desc": "加入南宁三中信奥团队" },
+    { "date": "2024 / 08", "title": "小米共创", "desc": "受邀参观小米科技园园区及工厂并与新媒体总监共创视频" },
+    { "date": "2023 / 12", "title": "自媒体起航", "desc": "开始制作刷机相关视频，全网干货分享" }
   ],
   "footer": {
     "slogan": "Keep<br/><span class=\"text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500\">Hacking.</span>",
-    "tags": ["Tag1", "Tag2", "Tag3", "Tag4", "Tag5"],
+    "tags": ["OIer", "Go", "C++", "VibeCoder", "AI Agent"],
     "socials": [
-      { "label": "GITHUB / @your-username", "url": "https://github.com/your-username" },
-      { "label": "TWITTER / @your-handle", "url": "https://twitter.com/your-handle" },
-      { "label": "BLOG / your-blog", "url": "https://your-blog.com" }
+      { "label": "DOUYIN / 14.6W+", "url": "https://douyin.com" },
+      { "label": "BILIBILI / 2.0W+", "url": "https://bilibili.com" },
+      { "label": "GITHUB / @FlashingChen", "url": "https://github.com/FlashingChen" }
     ],
     "contacts": [
-      { "label": "HELLO@EXAMPLE.COM", "url": "mailto:hello@example.com" },
-      { "label": "ANOTHER@EXAMPLE.COM", "url": "mailto:another@example.com" }
+      { "label": "FLC@LCASJ.TOP", "url": "mailto:FLC@LCASJ.TOP" },
+      { "label": "FLASHINGCHEN@QQ.COM", "url": "mailto:FLASHINGCHEN@QQ.COM" }
     ],
-    "location": "Your City · Your Country",
-    "copyright": "© 2026 YOUR NAME.",
-    "watermark": "Your School / Your Focus"
+    "location": "广西 · 南宁",
+    "copyright": "© 2026 CHEN YUXIA (VIBECODER).",
+    "watermark": "VIBEHOME"
   }
 }
